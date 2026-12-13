@@ -1,0 +1,204 @@
+<!-- id: home; layout: landing -->
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">{{home.eyebrow}}</div>
+    <h1>{{home.h1}}</h1>
+    <p class="lede">{{home.lede}}</p>
+    <div class="cta">
+      <a class="btn primary" href="@/docs/">{{home.cta.start}}</a>
+      <a class="btn" href="%ORG%">{{home.cta.github}}</a>
+    </div>
+    <div class="install">
+      <div class="code">
+        <div class="codehead"><span class="label">{{nav.client}}</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>$ npm install @veilgate-io/client</pre>
+      </div>
+      <div class="code">
+        <div class="codehead">
+          <button role="tab">Node.js</button><button role="tab">NestJS</button><button role="tab">Spring WebFlux</button><button role="tab">Servlet</button><button role="tab">Proxy</button>
+          <button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button>
+        </div>
+<pre>$ npm install @veilgate-io/server</pre>
+<pre>$ npm install @veilgate-io/nestjs</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-webflux:0.1.0'</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-servlet:0.1.0'</pre>
+<pre>$ docker pull ghcr.io/veilgate-io/veilgate-proxy</pre>
+      </div>
+    </div>
+    <p class="servers">{{home.servers}}</p>
+  </div>
+  <canvas class="veil" aria-hidden="true"></canvas>
+</div>
+
+<section id="wire">
+  <div class="wrap">
+    <div class="sechead"><h2>{{wire.h2}}</h2><p>{{wire.p}}</p></div>
+    <div class="frame">
+      <div>
+        <span class="tag bad">{{wire.before}}</span>
+        <div class="code">
+          <div class="codehead"><span class="label">{{wire.before.label}}</span></div>
+<pre>GET /api/users/me
+Authorization: Bearer eyJhbGciOi…
+
+200 OK
+{ "id": 7, "email": "ada@example.com",
+  "card": "4242 •••• •••• 4242" }</pre>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div>
+        <span class="tag good">{{wire.after}}</span>
+        <div class="code">
+          <div class="codehead"><span class="label">{{wire.after.label}}</span></div>
+<pre>POST /pq/call
+X-PQ-Session: frIqZA_2FhVfr37VDKBwPw
+
+00 00 00 00 00 00 00 01 3a 25 6c eb f9 d2 13 0b
+92 a9 f4 9c 56 ef dd 1e 91 40 2a 0f 69 47 b3 a4 …
+
+200 OK
+00 00 00 00 00 00 00 01 e3 03 9d 55 f4 78 96 18 …</pre>
+        </div>
+      </div>
+    </div>
+    <p class="note">{{wire.note}}</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sechead"><h2>{{how.h2}}</h2><p>{{how.p}}</p></div>
+    <div class="steps">
+      <div><div class="step">01 — POST /pq/hello</div><h3>{{how.1.h}}</h3><p>{{how.1.p}}</p></div>
+      <div><div class="step">02 — HKDF-SHA256</div><h3>{{how.2.h}}</h3><p>{{how.2.p}}</p></div>
+      <div><div class="step">03 — POST /pq/call</div><h3>{{how.3.h}}</h3><p>{{how.3.p}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sechead"><h2>{{feat.h2}}</h2></div>
+    <div class="features">
+      <div class="flist">
+        <button class="fitem" type="button"><h3>{{feat.1.h}}</h3><p>{{feat.1.p}}</p></button>
+        <button class="fitem" type="button"><h3>{{feat.2.h}}</h3><p>{{feat.2.p}}</p></button>
+        <button class="fitem" type="button"><h3>{{feat.3.h}}</h3><p>{{feat.3.p}}</p></button>
+        <button class="fitem" type="button"><h3>{{feat.4.h}}</h3><p>{{feat.4.p}}</p></button>
+        <button class="fitem" type="button"><h3>{{feat.5.h}}</h3><p>{{feat.5.p}}</p></button>
+        <button class="fitem" type="button"><h3>{{feat.6.h}}</h3><p>{{feat.6.p}}</p></button>
+      </div>
+      <div class="fpanels">
+        <div class="code">
+          <div class="codehead"><span class="label">api.js</span></div>
+<pre><span class="k">const</span> tunnel = <span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken,
+  suites: [<span class="s">'hybrid-1024'</span>, <span class="s">'hybrid-768'</span>],
+});
+
+<span class="k">await</span> tunnel.get(<span class="s">'/api/users/me'</span>);
+tunnel.status;
+<span class="c">// { suite: 'hybrid-1024', level: 5, since: 1797163200000 }</span></pre>
+        </div>
+        <div class="code">
+          <div class="codehead"><span class="label">HKDF-SHA256</span></div>
+<pre>salt = SHA-256(token)
+info = <span class="s">"veilgate v1 hybrid-768"</span> ‖ SHA-256(pk ‖ ct)
+okm  = HKDF(shared_secret, salt, info, 96)
+
+c2s  = okm[ 0..32)   <span class="c">// client → server</span>
+s2c  = okm[32..64)   <span class="c">// server → client</span>
+
+<span class="c">// wrong token → different keys → 401 unauthorized</span></pre>
+        </div>
+        <div class="code">
+          <div class="codehead"><span class="label">GatewayApp.java</span></div>
+<pre><span class="c">// application.yml:  veilgate.token: ${VEILGATE_TOKEN}</span>
+
+@Bean
+RouteLocator routes(RouteLocatorBuilder builder) {
+    <span class="k">return</span> builder.routes()
+        .route(<span class="s">"api"</span>, r -&gt; r.path(<span class="s">"/api/**"</span>)
+            .uri(<span class="s">"http://orders:8080"</span>))
+        .build();
+}</pre>
+        </div>
+        <div class="code">
+          <div class="codehead"><span class="label">application.yml + api.js</span></div>
+<pre>veilgate:
+  protected-paths:
+    - /api/auth/**
+    - /api/payments/**
+
+<span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken,
+  only: [<span class="s">'/api/auth/**'</span>, <span class="s">'/api/payments/**'</span>],
+});</pre>
+        </div>
+        <div class="code">
+          <div class="codehead"><span class="label">AES-256-GCM</span></div>
+<pre>record = counter (8 B) ‖ ciphertext ‖ tag (16 B)
+nonce  = 00 00 00 00 ‖ counter
+
+<span class="c">// the same record again</span>
+409  { "error": <span class="s">"pq_replay"</span> }
+
+<span class="c">// one byte changed</span>
+401  { "error": <span class="s">"unauthorized"</span> }</pre>
+        </div>
+        <div class="code">
+          <div class="codehead"><span class="label">application.yml</span></div>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN}
+  session-store: redis
+
+spring:
+  data:
+    redis:
+      host: redis.internal</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="suites">
+  <div class="wrap">
+    <div class="sechead"><h2>{{suites.h2}}</h2><p>{{suites.p}}</p></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>{{suites.th.suite}}</th><th>{{suites.th.kem}}</th><th>{{suites.th.level}}</th><th>{{suites.th.std}}</th><th class="num">{{suites.th.pk}}</th><th class="num">{{suites.th.ct}}</th></tr></thead>
+        <tbody>
+          <tr><td><code>hybrid-768</code> · {{suites.default}}</td><td>ML-KEM-768 + X25519 (X-Wing)</td><td>3</td><td>FIPS 203, draft-connolly-cfrg-xwing-kem</td><td class="num">1,216 B</td><td class="num">1,120 B</td></tr>
+          <tr><td><code>hybrid-1024</code></td><td>ML-KEM-1024 + P-384</td><td>5</td><td>FIPS 203, draft-irtf-cfrg-concrete-hybrid-kems</td><td class="num">1,665 B</td><td class="num">1,665 B</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{{suites.note}}</p>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <div class="sechead"><h2>{{fit.h2}}</h2><p>{{fit.p}}</p></div>
+    <div class="fit">
+      <div><div class="step">01</div><h3>{{fit.1.h}}</h3><p>{{fit.1.p}}</p></div>
+      <div><div class="step">02</div><h3>{{fit.2.h}}</h3><p>{{fit.2.p}}</p></div>
+      <div><div class="step">03</div><h3>{{fit.3.h}}</h3><p>{{fit.3.p}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>{{close.h2}}</h2>
+    <p>{{close.p}}</p>
+    <div class="cta">
+      <a class="btn primary" href="@/docs/">{{home.cta.start}}</a>
+      <a class="btn" href="@/docs/protocol/">{{close.spec}}</a>
+    </div>
+  </div>
+</section>

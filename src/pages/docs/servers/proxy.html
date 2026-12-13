@@ -1,0 +1,68 @@
+<!-- id: docs-server-proxy; layout: docs -->
+<h1>{{nav.proxy}}</h1>
+<p>{{proxy.lede}}</p>
+
+<h2>{{proxy.run.h}}</h2>
+<div class="code">
+  <div class="codehead"><button role="tab">Docker</button><button role="tab">{{proxy.binary}}</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>$ docker run -d --name veilgate-proxy \
+    -e VEILGATE_TOKEN=change-me \
+    -e VEILGATE_UPSTREAM=http://app:8080 \
+    -e VEILGATE_LISTEN=0.0.0.0:8787 \
+    -p 127.0.0.1:8787:8787 \
+    ghcr.io/veilgate-io/veilgate-proxy</pre>
+<pre>$ export VEILGATE_TOKEN=change-me
+$ export VEILGATE_UPSTREAM=http://127.0.0.1:8080
+$ export VEILGATE_LISTEN=127.0.0.1:8787
+$ veilgate-proxy</pre>
+</div>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>{{proxy.th.var}}</th><th>{{ui.desc}}</th></tr></thead>
+    <tbody>
+      <tr><td><code>VEILGATE_TOKEN</code></td><td>{{opt.token}}</td></tr>
+      <tr><td><code>VEILGATE_UPSTREAM</code></td><td>{{proxy.e.upstream}}</td></tr>
+      <tr><td><code>VEILGATE_LISTEN</code></td><td>{{proxy.e.listen}}</td></tr>
+      <tr><td><code>VEILGATE_ENABLED</code></td><td>{{opt.enabled}}</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>{{proxy.e.more}}</p>
+
+<h2>{{proxy.web.h}}</h2>
+<p>{{proxy.web.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">nginx</button><button role="tab">Apache</button><button role="tab">Caddy</button><button role="tab">HAProxy</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>location /pq/ {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}</pre>
+<pre><span class="c"># mod_proxy, mod_proxy_http</span>
+ProxyPreserveHost On
+ProxyPass        /pq/ http://127.0.0.1:8787/pq/
+ProxyPassReverse /pq/ http://127.0.0.1:8787/pq/</pre>
+<pre>example.com {
+    handle /pq/* {
+        reverse_proxy 127.0.0.1:8787
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8080
+    }
+}</pre>
+<pre>frontend web
+    bind :443 ssl crt /etc/haproxy/site.pem
+    use_backend veilgate if { path_beg /pq/ }
+    default_backend app
+
+backend veilgate
+    option forwardfor
+    server proxy 127.0.0.1:8787
+
+backend app
+    server app 127.0.0.1:8080</pre>
+</div>
+
+<h2>{{srv.protect.h}}</h2>
+<p>{{proxy.protect.p}}</p>

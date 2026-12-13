@@ -1,0 +1,58 @@
+name: Site
+
+# Pull requests: build and check the translations.
+# Pushes to main (and manual runs): build, then publish dist/ to GitHub Pages.
+# In the repository settings, Pages > Build and deployment > Source must be "GitHub Actions".
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check translations
+        run: node tools/check-i18n.mjs
+      - name: Build
+        run: node build.mjs
+        env:
+          # Set the repository variable SITE_URL when the site moves to a custom domain.
+          SITE_URL: ${{ vars.SITE_URL || 'https://veilgate-io.github.io' }}
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

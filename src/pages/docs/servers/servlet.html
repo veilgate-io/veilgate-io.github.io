@@ -1,0 +1,53 @@
+<!-- id: docs-server-servlet; layout: docs -->
+<h1>Spring MVC / Servlet</h1>
+<p>{{mvc.lede}}</p>
+
+<div class="code">
+  <div class="codehead"><button role="tab">Gradle</button><button role="tab">Maven</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>implementation 'io.github.veilgate-io:veilgate-servlet:0.1.0'</pre>
+<pre>&lt;dependency&gt;
+  &lt;groupId&gt;io.github.veilgate-io&lt;/groupId&gt;
+  &lt;artifactId&gt;veilgate-servlet&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0&lt;/version&gt;
+&lt;/dependency&gt;</pre>
+</div>
+<div class="code">
+  <div class="codehead"><span class="label">application.yml</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN}</pre>
+</div>
+<p>{{mvc.req}}</p>
+<p>{{jvm.after}}</p>
+<p>{{srv.seeopts}}</p>
+
+<h2>{{mvc.forward.h}}</h2>
+<p>{{mvc.forward.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">application.yml</span></div>
+<pre>veilgate:
+  servlet:
+    forward: true</pre>
+</div>
+
+<h2>{{jvm.multi.h}}</h2>
+<p>{{jvm.multi.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">application.yml</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>veilgate:
+  session-store: redis
+spring:
+  data:
+    redis:
+      host: redis.internal</pre>
+</div>
+<p>{{mvc.multi.after}}</p>
+
+<h2>{{jvm.token.h}}</h2>
+<p>{{jvm.token.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">VeilgateConfig.java</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>@Bean
+VeilgateTokenProvider veilgateTokenProvider(SecretClient secrets) {
+    <span class="k">return</span> () -&gt; secrets.get(<span class="s">"veilgate-token"</span>);
+}</pre>
+</div>

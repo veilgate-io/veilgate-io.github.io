@@ -1,0 +1,106 @@
+<!-- id: docs-start; layout: docs -->
+<h1>{{start.h1}}</h1>
+<p>{{start.lede}}</p>
+
+<h2>{{start.need.h}}</h2>
+<ul>
+  <li>{{start.need.1}}</li>
+  <li>{{start.need.2}}</li>
+  <li>{{start.need.3}}</li>
+</ul>
+
+<h2>{{start.srv.h}}</h2>
+<p>{{start.srv.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">Express</button><button role="tab">NestJS</button><button role="tab">Spring WebFlux</button><button role="tab">Spring MVC</button><button role="tab">Proxy</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>$ npm install @veilgate-io/server</pre>
+<pre>$ npm install @veilgate-io/nestjs</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-webflux:0.1.0'</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-servlet:0.1.0'</pre>
+<pre>$ docker pull ghcr.io/veilgate-io/veilgate-proxy</pre>
+</div>
+<div class="code">
+  <div class="codehead"><button role="tab">Express</button><button role="tab">NestJS</button><button role="tab">Spring WebFlux</button><button role="tab">Spring MVC</button><button role="tab">Proxy</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">import</span> { veilgate } <span class="k">from</span> <span class="s">'@veilgate-io/server'</span>;
+
+<span class="k">const</span> app = express();
+app.use(veilgate({ token: process.env.VEILGATE_TOKEN }));   <span class="c">// {{node.c.before}}</span></pre>
+<pre><span class="k">import</span> { Module } <span class="k">from</span> <span class="s">'@nestjs/common'</span>;
+<span class="k">import</span> { VeilgateModule } <span class="k">from</span> <span class="s">'@veilgate-io/nestjs'</span>;
+
+@Module({
+  imports: [VeilgateModule.forRoot({ token: process.env.VEILGATE_TOKEN })],
+})
+<span class="k">export class</span> AppModule {}</pre>
+<pre><span class="c"># application.yml</span>
+veilgate:
+  token: ${VEILGATE_TOKEN}</pre>
+<pre><span class="c"># application.yml</span>
+veilgate:
+  token: ${VEILGATE_TOKEN}</pre>
+<pre>$ docker run -d \
+    -e VEILGATE_TOKEN=change-me \
+    -e VEILGATE_UPSTREAM=http://app:8080 \
+    -e VEILGATE_LISTEN=0.0.0.0:8787 \
+    -p 127.0.0.1:8787:8787 \
+    ghcr.io/veilgate-io/veilgate-proxy
+
+<span class="c"># nginx</span>
+location /pq/ { proxy_pass http://127.0.0.1:8787; }</pre>
+</div>
+<p>{{start.srv.after}}</p>
+
+<h2>{{start.fe.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">{{ui.terminal}}</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>$ npm install @veilgate-io/client</pre>
+</div>
+<div class="code">
+  <div class="codehead"><span class="label">api.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> { VeilgateTunnel } <span class="k">from</span> <span class="s">'@veilgate-io/client'</span>;
+
+<span class="k">export const</span> tunnel = <span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken: () =&gt; sessionStorage.getItem(<span class="s">'veilgateToken'</span>),
+});
+
+<span class="k">const</span> me = <span class="k">await</span> tunnel.get(<span class="s">'/api/users/me'</span>);
+<span class="k">await</span> tunnel.post(<span class="s">'/api/orders'</span>, { sku: <span class="s">'A-1'</span>, qty: 2 });</pre>
+</div>
+<p>{{start.fe.after}}</p>
+
+<h2>{{start.check.h}}</h2>
+<p>{{start.check.p}}</p>
+<ul>
+  <li>{{start.check.1}}</li>
+  <li>{{start.check.2}}</li>
+  <li>{{start.check.3}}</li>
+</ul>
+
+<h2>{{start.select.h}}</h2>
+<p>{{start.select.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">Node.js</button><button role="tab">Spring</button></div>
+<pre>veilgate({
+  token: process.env.VEILGATE_TOKEN,
+  protectedPaths: [<span class="s">'/api/auth/**'</span>, <span class="s">'/api/payments/**'</span>],
+});</pre>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN}
+  protected-paths:
+    - /api/auth/**
+    - /api/payments/**</pre>
+</div>
+<div class="code">
+  <div class="codehead"><span class="label">api.js</span></div>
+<pre><span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken,
+  only: [<span class="s">'/api/auth/**'</span>, <span class="s">'/api/payments/**'</span>],
+});</pre>
+</div>
+<p>{{start.select.after}}</p>
+<p>{{start.env}}</p>
+
+<div class="callout">{{start.tls}}</div>

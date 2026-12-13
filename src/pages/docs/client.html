@@ -1,0 +1,101 @@
+<!-- id: docs-client; layout: docs -->
+<h1>{{client.h1}}</h1>
+<p>{{client.lede}}</p>
+
+<div class="code">
+  <div class="codehead"><span class="label">{{ui.terminal}}</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>$ npm install @veilgate-io/client</pre>
+</div>
+
+<h2>{{client.calls.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">api.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> { VeilgateTunnel, VeilgateError } <span class="k">from</span> <span class="s">'@veilgate-io/client'</span>;
+
+<span class="k">const</span> tunnel = <span class="k">new</span> VeilgateTunnel({ baseUrl: <span class="s">'/pq'</span>, getToken });
+
+<span class="c">// {{client.c.json}}</span>
+<span class="k">const</span> me = <span class="k">await</span> tunnel.get(<span class="s">'/api/users/me'</span>);
+<span class="k">await</span> tunnel.post(<span class="s">'/api/payments'</span>, { amount: 1200 }, {
+  headers: { Authorization: <span class="s">`Bearer ${jwt}`</span> },   <span class="c">// {{client.c.headers}}</span>
+});
+
+<span class="c">// {{client.c.call}}</span>
+<span class="k">const</span> { status, body } = <span class="k">await</span> tunnel.call(<span class="s">'GET'</span>, <span class="s">'/api/orders/7'</span>);</pre>
+</div>
+<p>{{client.calls.p}}</p>
+
+<h2>{{client.options.h}}</h2>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>{{ui.option}}</th><th>{{ui.default}}</th><th>{{ui.desc}}</th></tr></thead>
+    <tbody>
+      <tr><td><code>getToken</code></td><td>{{ui.required}}</td><td>{{client.o.getToken}}</td></tr>
+      <tr><td><code>baseUrl</code></td><td><code>''</code></td><td>{{client.o.baseUrl}}</td></tr>
+      <tr><td><code>suites</code></td><td><code>['hybrid-768', 'hybrid-1024']</code></td><td>{{client.o.suites}}</td></tr>
+      <tr><td><code>only</code></td><td>{{client.o.only.default}}</td><td>{{client.o.only}}</td></tr>
+      <tr><td><code>plainBaseUrl</code></td><td><code>''</code></td><td>{{client.o.plainBaseUrl}}</td></tr>
+      <tr><td><code>enabled</code></td><td><code>true</code></td><td>{{client.o.enabled}}</td></tr>
+      <tr><td><code>transport</code></td><td><code>fetch</code></td><td>{{client.o.transport}}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>{{client.methods.h}}</h2>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>{{ui.member}}</th><th>{{ui.desc}}</th></tr></thead>
+    <tbody>
+      <tr><td><code>call(method, path, body?, { headers }?)</code></td><td>{{client.m.call}}</td></tr>
+      <tr><td><code>get · del · post · put · patch · json</code></td><td>{{client.m.json}}</td></tr>
+      <tr><td><code>status</code></td><td>{{client.m.status}}</td></tr>
+      <tr><td><code>tunnels(path)</code></td><td>{{client.m.tunnels}}</td></tr>
+      <tr><td><code>reset()</code></td><td>{{client.m.reset}}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>{{client.select.h}}</h2>
+<p>{{client.select.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">api.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">const</span> api = <span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken,
+  only: [<span class="s">'/api/auth/**'</span>, <span class="s">'/api/payments/**'</span>, <span class="s">'/api/users/*/card'</span>],
+});
+
+<span class="k">await</span> api.get(<span class="s">'/api/catalog'</span>);         <span class="c">// {{client.c.plain}}</span>
+<span class="k">await</span> api.post(<span class="s">'/api/auth/login'</span>, c);  <span class="c">// {{client.c.tunnel}}</span></pre>
+</div>
+<p>{{client.select.after}}</p>
+
+<h2>{{client.suites.h}}</h2>
+<p>{{client.suites.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">api.js</span></div>
+<pre><span class="k">new</span> VeilgateTunnel({ baseUrl: <span class="s">'/pq'</span>, getToken, suites: [<span class="s">'hybrid-1024'</span>] });  <span class="c">// {{client.c.l5}}</span></pre>
+</div>
+
+<h2>{{client.errors.h}}</h2>
+<p>{{client.errors.p}}</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>code</th><th>status</th><th>{{ui.desc}}</th></tr></thead>
+    <tbody>
+      <tr><td><code>unauthorized</code></td><td>401</td><td>{{client.e.unauthorized}}</td></tr>
+      <tr><td><code>locked</code></td><td>429</td><td>{{client.e.locked}}</td></tr>
+      <tr><td><code>suite_required</code></td><td>426</td><td>{{client.e.suite}}</td></tr>
+      <tr><td><code>decrypt</code></td><td>502</td><td>{{client.e.decrypt}}</td></tr>
+      <tr><td><code>http</code></td><td>4xx / 5xx</td><td>{{client.e.http}}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>{{client.notes.h}}</h2>
+<ul>
+  <li>{{client.notes.1}}</li>
+  <li>{{client.notes.2}}</li>
+  <li>{{client.notes.3}}</li>
+  <li>{{client.notes.4}}</li>
+</ul>

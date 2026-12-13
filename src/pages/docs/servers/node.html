@@ -1,0 +1,76 @@
+<!-- id: docs-server-node; layout: docs -->
+<h1>Node.js</h1>
+<p>{{node.lede}}</p>
+
+<div class="code">
+  <div class="codehead"><span class="label">{{ui.terminal}}</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>$ npm install @veilgate-io/server</pre>
+</div>
+
+<h2>Express</h2>
+<div class="code">
+  <div class="codehead"><span class="label">server.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">import</span> { veilgate } <span class="k">from</span> <span class="s">'@veilgate-io/server'</span>;
+
+<span class="k">const</span> app = express();
+app.use(veilgate({ token: process.env.VEILGATE_TOKEN }));   <span class="c">// {{node.c.before}}</span>
+app.use(express.json());
+
+app.get(<span class="s">'/api/users/me'</span>, (req, res) =&gt; res.json({ id: 7 }));
+app.listen(8080);</pre>
+</div>
+<p>{{node.express.p}}</p>
+
+<h2>Fastify</h2>
+<div class="code">
+  <div class="codehead"><span class="label">server.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> Fastify <span class="k">from</span> <span class="s">'fastify'</span>;
+<span class="k">import</span> { veilgateFastify } <span class="k">from</span> <span class="s">'@veilgate-io/server'</span>;
+
+<span class="k">const</span> app = Fastify();
+<span class="k">await</span> app.register(veilgateFastify, { token: process.env.VEILGATE_TOKEN });
+
+app.get(<span class="s">'/api/users/me'</span>, <span class="k">async</span> () =&gt; ({ id: 7 }));
+<span class="k">await</span> app.listen({ port: 8080 });</pre>
+</div>
+<p>{{node.fastify.p}}</p>
+
+<h2>node:http</h2>
+<div class="code">
+  <div class="codehead"><span class="label">server.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> { createServer } <span class="k">from</span> <span class="s">'node:http'</span>;
+<span class="k">import</span> { withVeilgate } <span class="k">from</span> <span class="s">'@veilgate-io/server'</span>;
+
+<span class="k">const</span> handler = (req, res) =&gt; {
+  res.setHeader(<span class="s">'Content-Type'</span>, <span class="s">'application/json'</span>);
+  res.end(JSON.stringify({ method: req.method, path: req.url }));
+};
+
+createServer(withVeilgate({ token: process.env.VEILGATE_TOKEN }, handler)).listen(8080);</pre>
+</div>
+<p>{{node.http.p}}</p>
+
+<h2>{{client.options.h}}</h2>
+<p>{{srv.seeopts}} {{node.opts.p}}</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>{{ui.option}}</th><th>{{ui.desc}}</th></tr></thead>
+    <tbody>
+      <tr><td><code>getToken</code></td><td>{{node.o.getToken}}</td></tr>
+      <tr><td><code>store</code></td><td>{{node.o.store}}</td></tr>
+      <tr><td><code>clientKey</code></td><td>{{node.o.clientKey}}</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="code">
+  <div class="codehead"><span class="label">server.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>app.use(veilgate({
+  getToken: () =&gt; secrets.get(<span class="s">'veilgate-token'</span>),
+  protectedPaths: [<span class="s">'/api/auth/**'</span>, <span class="s">'/api/payments/**'</span>],
+  minLevel: 5,
+  cors: { allowedOrigins: [<span class="s">'https://app.example.com'</span>] },
+  lockout: { maxFailures: 10, durationMs: 15 * 60_000 },
+  clientKey: (req) =&gt; req.headers[<span class="s">'x-real-ip'</span>] ?? req.socket.remoteAddress,
+}));</pre>
+</div>

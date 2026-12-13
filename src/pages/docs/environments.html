@@ -1,0 +1,65 @@
+<!-- id: docs-env; layout: docs -->
+<h1>{{env.h1}}</h1>
+<p>{{env.lede}}</p>
+
+<h2>{{env.what.h}}</h2>
+<ul>
+  <li>{{env.what.1}}</li>
+  <li>{{env.what.2}}</li>
+  <li>{{env.what.3}}</li>
+</ul>
+
+<h2>{{nav.client}}</h2>
+<div class="code">
+  <div class="codehead"><button role="tab">Vite</button><button role="tab">process.env</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="c">// .env.production:   VITE_VEILGATE=on</span>
+<span class="c">// .env.development:  VITE_VEILGATE=off</span>
+<span class="k">export const</span> api = <span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken,
+  enabled: <span class="k">import</span>.meta.env.VITE_VEILGATE === <span class="s">'on'</span>,
+});</pre>
+<pre><span class="k">export const</span> api = <span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken,
+  enabled: process.env.VEILGATE_ENABLED !== <span class="s">'false'</span>,
+});</pre>
+</div>
+<p>{{env.client.p}}</p>
+
+<h2>Node.js / NestJS</h2>
+<div class="code">
+  <div class="codehead"><button role="tab">Express</button><button role="tab">NestJS</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>app.use(veilgate({
+  enabled: process.env.VEILGATE_ENABLED !== <span class="s">'false'</span>,
+  token: process.env.VEILGATE_TOKEN,
+}));</pre>
+<pre>VeilgateModule.forRoot({
+  enabled: process.env.VEILGATE_ENABLED !== <span class="s">'false'</span>,
+  token: process.env.VEILGATE_TOKEN,
+})</pre>
+</div>
+<p>{{env.node.p}}</p>
+
+<h2>Spring</h2>
+<div class="code">
+  <div class="codehead"><span class="label">application.yml</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN:}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+veilgate:
+  enabled: false</pre>
+</div>
+<p>{{env.spring.p}}</p>
+
+<h2>{{nav.proxy}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">{{ui.terminal}}</span></div>
+<pre>$ VEILGATE_ENABLED=false veilgate-proxy</pre>
+</div>
+<p>{{opt.enabled}}</p>

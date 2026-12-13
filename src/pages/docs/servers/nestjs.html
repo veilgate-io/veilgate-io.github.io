@@ -1,0 +1,42 @@
+<!-- id: docs-server-nestjs; layout: docs -->
+<h1>NestJS</h1>
+<p>{{nest.lede}}</p>
+
+<div class="code">
+  <div class="codehead"><span class="label">{{ui.terminal}}</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>$ npm install @veilgate-io/nestjs</pre>
+</div>
+
+<h2>{{nest.use.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">app.module.ts</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> { Module } <span class="k">from</span> <span class="s">'@nestjs/common'</span>;
+<span class="k">import</span> { VeilgateModule } <span class="k">from</span> <span class="s">'@veilgate-io/nestjs'</span>;
+
+@Module({
+  imports: [
+    VeilgateModule.forRoot({
+      token: process.env.VEILGATE_TOKEN,
+      protectedPaths: [<span class="s">'/api/auth/**'</span>, <span class="s">'/api/payments/**'</span>],
+    }),
+  ],
+})
+<span class="k">export class</span> AppModule {}</pre>
+</div>
+<p>{{nest.use.p}}</p>
+
+<h2>{{nest.async.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">app.module.ts</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> { ConfigModule, ConfigService } <span class="k">from</span> <span class="s">'@nestjs/config'</span>;
+
+VeilgateModule.forRootAsync({
+  imports: [ConfigModule],
+  inject: [ConfigService],
+  useFactory: (config: ConfigService) =&gt; ({
+    enabled: config.get(<span class="s">'VEILGATE_ENABLED'</span>) !== <span class="s">'false'</span>,
+    token: config.get(<span class="s">'VEILGATE_TOKEN'</span>),
+  }),
+})</pre>
+</div>
+<p>{{nest.opts.p}} {{srv.seeopts}}</p>

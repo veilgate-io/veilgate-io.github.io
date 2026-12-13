@@ -1,0 +1,44 @@
+<!-- id: docs-server-webflux; layout: docs -->
+<h1>Spring WebFlux / Spring Cloud Gateway</h1>
+<p>{{flux.lede}}</p>
+
+<div class="code">
+  <div class="codehead"><button role="tab">Gradle</button><button role="tab">Maven</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>implementation 'io.github.veilgate-io:veilgate-webflux:0.1.0'</pre>
+<pre>&lt;dependency&gt;
+  &lt;groupId&gt;io.github.veilgate-io&lt;/groupId&gt;
+  &lt;artifactId&gt;veilgate-webflux&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0&lt;/version&gt;
+&lt;/dependency&gt;</pre>
+</div>
+<div class="code">
+  <div class="codehead"><span class="label">application.yml</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN}</pre>
+</div>
+<p>{{jvm.req}}</p>
+<p>{{jvm.after}} {{flux.how}}</p>
+<p>{{srv.seeopts}}</p>
+
+<h2>{{jvm.multi.h}}</h2>
+<p>{{jvm.multi.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">application.yml</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>veilgate:
+  session-store: redis
+spring:
+  data:
+    redis:
+      host: redis.internal</pre>
+</div>
+<p>{{flux.multi.after}}</p>
+
+<h2>{{jvm.token.h}}</h2>
+<p>{{jvm.token.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">VeilgateConfig.java</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>@Bean
+VeilgateTokenProvider veilgateTokenProvider(SecretClient secrets) {
+    <span class="k">return</span> () -&gt; secrets.get(<span class="s">"veilgate-token"</span>);
+}</pre>
+</div>

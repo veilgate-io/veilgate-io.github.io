@@ -1,0 +1,96 @@
+<!-- id: docs-servers; layout: docs -->
+<h1>{{nav.servers}}</h1>
+<p>{{srv.lede}}</p>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>{{srv.th.server}}</th><th>{{srv.th.package}}</th><th>{{srv.th.runs}}</th></tr></thead>
+    <tbody>
+      <tr><td><a href="@/docs/servers/node/">Node.js</a></td><td><code>@veilgate-io/server</code></td><td>{{srv.row.node}}</td></tr>
+      <tr><td><a href="@/docs/servers/nestjs/">NestJS</a></td><td><code>@veilgate-io/nestjs</code></td><td>{{srv.row.nest}}</td></tr>
+      <tr><td><a href="@/docs/servers/webflux/">Spring WebFlux</a></td><td><code>io.github.veilgate-io:veilgate-webflux</code></td><td>{{srv.row.flux}}</td></tr>
+      <tr><td><a href="@/docs/servers/servlet/">Spring MVC / Servlet</a></td><td><code>io.github.veilgate-io:veilgate-servlet</code></td><td>{{srv.row.mvc}}</td></tr>
+      <tr><td><a href="@/docs/servers/proxy/">{{nav.proxy}}</a></td><td><code>ghcr.io/veilgate-io/veilgate-proxy</code></td><td>{{srv.row.proxy}}</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>{{srv.core}}</p>
+
+<h2>{{srv.how.h}}</h2>
+<ul>
+  <li>{{srv.how.1}}</li>
+  <li>{{srv.how.2}}</li>
+  <li>{{srv.how.3}}</li>
+</ul>
+
+<h2>{{srv.opts.h}}</h2>
+<p>{{srv.opts.p}}</p>
+<div class="tablewrap">
+  <table class="wide">
+    <thead><tr><th>Spring</th><th>Node.js</th><th>{{ui.default}}</th><th>{{ui.desc}}</th></tr></thead>
+    <tbody>
+      <tr><td><code>enabled</code></td><td><code>enabled</code></td><td><code>true</code></td><td>{{opt.enabled}}</td></tr>
+      <tr><td><code>token</code></td><td><code>token</code></td><td>{{ui.required}}</td><td>{{opt.token}}</td></tr>
+      <tr><td><code>base-path</code></td><td><code>basePath</code></td><td><code>/pq</code></td><td>{{opt.basePath}}</td></tr>
+      <tr><td><code>min-level</code></td><td><code>minLevel</code></td><td><code>3</code></td><td>{{opt.minLevel}}</td></tr>
+      <tr><td><code>protected-paths</code></td><td><code>protectedPaths</code></td><td>—</td><td>{{opt.protected}}</td></tr>
+      <tr><td><code>session-store</code></td><td><code>store</code></td><td><code>memory</code></td><td>{{opt.store}}</td></tr>
+      <tr><td><code>session-ttl</code></td><td><code>sessionTtlMs</code></td><td><code>24h</code></td><td>{{opt.sessionTtl}}</td></tr>
+      <tr><td><code>pending-ttl</code></td><td><code>pendingTtlMs</code></td><td><code>60s</code></td><td>{{opt.pendingTtl}}</td></tr>
+      <tr><td><code>seen-max</code></td><td><code>seenMax</code></td><td><code>1024</code></td><td>{{opt.seenMax}}</td></tr>
+      <tr><td><code>max-body-size</code></td><td><code>maxBodySize</code></td><td><code>1048576</code></td><td>{{opt.maxBody}}</td></tr>
+      <tr><td><code>lockout.max-failures</code></td><td><code>lockout.maxFailures</code></td><td><code>10</code></td><td>{{opt.lockMax}}</td></tr>
+      <tr><td><code>lockout.duration</code></td><td><code>lockout.durationMs</code></td><td><code>15m</code></td><td>{{opt.lockDur}}</td></tr>
+      <tr><td><code>cors.allowed-origins</code></td><td><code>cors.allowedOrigins</code></td><td>—</td><td>{{opt.corsOrigins}}</td></tr>
+      <tr><td><code>cors.allow-credentials</code></td><td><code>cors.allowCredentials</code></td><td><code>false</code></td><td>{{opt.corsCred}}</td></tr>
+      <tr><td><code>redis.key-prefix</code></td><td>—</td><td><code>veilgate:</code></td><td>{{opt.redisPrefix}}</td></tr>
+      <tr><td><code>servlet.forward</code></td><td>—</td><td><code>false</code></td><td>{{opt.servletForward}}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>{{srv.protect.h}}</h2>
+<p>{{srv.protect.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">Node.js</button><button role="tab">Spring</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>veilgate({
+  token: process.env.VEILGATE_TOKEN,
+  protectedPaths: [<span class="s">'/api/auth/**'</span>, <span class="s">'/api/payments/**'</span>],
+});</pre>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN}
+  protected-paths:
+    - /api/auth/**
+    - /api/payments/**</pre>
+</div>
+
+<h2>{{srv.level.h}}</h2>
+<p>{{srv.level.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">Node.js</button><button role="tab">Spring</button></div>
+<pre>veilgate({ token, minLevel: 5 });   <span class="c">// hybrid-1024 (ML-KEM-1024 + P-384)</span></pre>
+<pre>veilgate:
+  min-level: 5   <span class="c"># hybrid-1024 (ML-KEM-1024 + P-384)</span></pre>
+</div>
+
+<h2>{{srv.cors.h}}</h2>
+<p>{{srv.cors.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">Node.js</button><button role="tab">Spring</button></div>
+<pre>veilgate({
+  token,
+  cors: { allowedOrigins: [<span class="s">'https://app.example.com'</span>] },
+});</pre>
+<pre>veilgate:
+  cors:
+    allowed-origins:
+      - https://app.example.com</pre>
+</div>
+
+<h2>{{srv.limits.h}}</h2>
+<ul>
+  <li>{{srv.limits.1}}</li>
+  <li>{{srv.limits.2}}</li>
+  <li>{{srv.limits.3}}</li>
+  <li>{{srv.limits.4}}</li>
+</ul>

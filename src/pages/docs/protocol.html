@@ -1,0 +1,104 @@
+<!-- id: docs-protocol; layout: docs -->
+<h1>{{proto.h1}}</h1>
+<p>{{proto.lede}}</p>
+
+<h2>{{proto.suites.h}}</h2>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>{{suites.th.suite}}</th><th>{{suites.th.kem}}</th><th>{{suites.th.level}}</th><th class="num">{{suites.th.pk}}</th><th class="num">{{suites.th.ct}}</th><th class="num">{{proto.th.ss}}</th></tr></thead>
+    <tbody>
+      <tr><td><code>hybrid-768</code></td><td>ML-KEM-768 + X25519 (X-Wing)</td><td>3</td><td class="num">1,216 B</td><td class="num">1,120 B</td><td class="num">32 B</td></tr>
+      <tr><td><code>hybrid-1024</code></td><td>ML-KEM-1024 + P-384</td><td>5</td><td class="num">1,665 B</td><td class="num">1,665 B</td><td class="num">32 B</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>{{proto.suites.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">{{proto.combiner}}</span></div>
+<pre>pk = pk_mlkem ‖ pk_curve
+ct = ct_mlkem ‖ ct_curve
+ss = SHA3-256(ss_mlkem ‖ ss_curve ‖ ct_curve ‖ pk_curve ‖ label)
+
+hybrid-768    curve = X25519 (32 B)             label = "\.//^\"
+hybrid-1024   curve = P-384, uncompressed (97 B) label = "MLKEM1024-P384"
+              ss_curve = x coordinate (48 B)</pre>
+</div>
+
+<h2>{{proto.keys.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">HKDF-SHA256 (RFC 5869)</span></div>
+<pre>salt = SHA-256(token)
+info = "veilgate v1 " + suite_id ‖ SHA-256(pk ‖ ct)
+okm  = HKDF(ikm = ss, salt, info, 96 bytes)
+
+c2s  = okm[0..32)    client → server record key
+s2c  = okm[32..64)   server → client record key
+chan = okm[64..96)   reserved for streaming channels</pre>
+</div>
+<ul>
+  <li>{{proto.keys.1}}</li>
+  <li>{{proto.keys.2}}</li>
+</ul>
+
+<h2>{{proto.record.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">AES-256-GCM</span></div>
+<pre>record = counter (8 B, big-endian) ‖ ciphertext ‖ tag (16 B)
+nonce  = 00 00 00 00 ‖ counter</pre>
+</div>
+<p>{{proto.record.p}}</p>
+
+<h2>{{proto.hello.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">POST /pq/hello</span></div>
+<pre>→ { "v": 1, "suites": ["hybrid-768", "hybrid-1024"], "pk": "&lt;base64&gt;" }
+← { "v": 1, "suite": "hybrid-768", "sid": "&lt;base64url, 16 B&gt;", "ct": "&lt;base64&gt;" }</pre>
+</div>
+<ul>
+  <li>{{proto.hello.1}}</li>
+  <li>{{proto.hello.2}}</li>
+  <li>{{proto.hello.3}}</li>
+</ul>
+
+<h2>{{proto.call.h}}</h2>
+<div class="code">
+  <div class="codehead"><span class="label">POST /pq/call</span></div>
+<pre>→ X-PQ-Session: &lt;sid&gt;
+  record, AAD = "req"
+  { "m": "GET", "p": "/users/me?x=1", "b": &lt;json&gt;, "h": { "Authorization": "…" } }
+
+← record, AAD = "res" ‖ request counter (8 B)
+  { "s": 200, "b": &lt;json or text&gt; }</pre>
+</div>
+<p>{{proto.call.p}}</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>status</th><th>error</th><th>{{ui.desc}}</th></tr></thead>
+    <tbody>
+      <tr><td>401</td><td><code>pq_session</code></td><td>{{proto.err.session}}</td></tr>
+      <tr><td>409</td><td><code>pq_replay</code></td><td>{{proto.err.replay}}</td></tr>
+      <tr><td>401</td><td><code>unauthorized</code></td><td>{{proto.err.unauthorized}}</td></tr>
+      <tr><td>426</td><td><code>suite_required</code></td><td>{{proto.err.suite}}</td></tr>
+      <tr><td>429</td><td><code>locked</code></td><td>{{proto.err.locked}}</td></tr>
+      <tr><td>403</td><td><code>tunnel_required</code></td><td>{{proto.err.tunnel}}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>{{proto.sec.h}}</h2>
+<h3>{{proto.sec.yes.h}}</h3>
+<ul>
+  <li>{{proto.sec.yes.1}}</li>
+  <li>{{proto.sec.yes.2}}</li>
+  <li>{{proto.sec.yes.3}}</li>
+  <li>{{proto.sec.yes.4}}</li>
+</ul>
+<h3>{{proto.sec.no.h}}</h3>
+<ul>
+  <li>{{proto.sec.no.1}}</li>
+  <li>{{proto.sec.no.2}}</li>
+  <li>{{proto.sec.no.3}}</li>
+</ul>
+
+<h2>{{proto.interop.h}}</h2>
+<p>{{proto.interop.p}}</p>
