@@ -20,19 +20,28 @@
         </div>
 <pre>$ npm install @veilgate-io/server</pre>
 <pre>$ npm install @veilgate-io/nestjs</pre>
-<pre>implementation 'io.github.veilgate-io:veilgate-webflux:0.1.0'</pre>
-<pre>implementation 'io.github.veilgate-io:veilgate-servlet:0.1.0'</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-webflux:0.2.0'</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-servlet:0.2.0'</pre>
 <pre>$ docker pull ghcr.io/veilgate-io/veilgate-proxy</pre>
       </div>
     </div>
-    <p class="servers">{{home.servers}}</p>
+    <div class="servers">
+      <ul>
+        <li>Express</li><li>Fastify</li><li>node:http</li><li>NestJS</li>
+        <li>Spring WebFlux</li><li>Spring Cloud Gateway</li><li>Spring MVC</li><li>Servlet</li>
+        <li>Proxy · nginx, Apache, Caddy, HAProxy</li>
+      </ul>
+      <a href="@/docs/servers/">{{home.servers.compare}}</a>
+    </div>
   </div>
   <canvas class="veil" aria-hidden="true"></canvas>
 </div>
 
-<section id="wire">
+<section id="how">
   <div class="wrap">
-    <div class="sechead"><h2>{{wire.h2}}</h2><p>{{wire.p}}</p></div>
+    <div class="sechead"><h2>{{how.h2}}</h2><p>{{how.p}}</p></div>
+    <img class="flow" src="/flow.svg" width="840" height="190" alt="" loading="lazy">
+    <div class="subhead" id="wire"><h3>{{wire.h2}}</h3><p>{{wire.p}}</p></div>
     <div class="frame">
       <div>
         <span class="tag bad">{{wire.before}}</span>
@@ -63,17 +72,7 @@ X-PQ-Session: frIqZA_2FhVfr37VDKBwPw
       </div>
     </div>
     <p class="note">{{wire.note}}</p>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="sechead"><h2>{{how.h2}}</h2><p>{{how.p}}</p></div>
-    <div class="steps">
-      <div><div class="step">01 — POST /pq/hello</div><h3>{{how.1.h}}</h3><p>{{how.1.p}}</p></div>
-      <div><div class="step">02 — HKDF-SHA256</div><h3>{{how.2.h}}</h3><p>{{how.2.p}}</p></div>
-      <div><div class="step">03 — POST /pq/call</div><h3>{{how.3.h}}</h3><p>{{how.3.p}}</p></div>
-    </div>
+    <p class="more"><a href="@/docs/protocol/">{{close.spec}}</a></p>
   </div>
 </section>
 

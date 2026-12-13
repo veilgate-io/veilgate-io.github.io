@@ -36,6 +36,7 @@ const LINKS = {
   JAVA: 'https://github.com/veilgate-io/veilgate-java',
   GO: 'https://github.com/veilgate-io/veilgate-go',
   SPEC: 'https://github.com/veilgate-io/spec',
+  EXAMPLES: 'https://github.com/veilgate-io/examples',
 };
 
 // Docs pages in reading order: [page id, path, label, nested]. The sidebar and the previous/next

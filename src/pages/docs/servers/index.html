@@ -32,6 +32,10 @@
       <tr><td><code>enabled</code></td><td><code>enabled</code></td><td><code>true</code></td><td>{{opt.enabled}}</td></tr>
       <tr><td><code>token</code></td><td><code>token</code></td><td>{{ui.required}}</td><td>{{opt.token}}</td></tr>
       <tr><td><code>base-path</code></td><td><code>basePath</code></td><td><code>/pq</code></td><td>{{opt.basePath}}</td></tr>
+      <tr><td><code>open-path</code></td><td><code>openPath</code></td><td><code>/open</code></td><td>{{opt.openPath}}</td></tr>
+      <tr><td><code>call-path</code></td><td><code>callPath</code></td><td><code>/call</code></td><td>{{opt.callPath}}</td></tr>
+      <tr><td><code>session-header</code></td><td><code>sessionHeader</code></td><td><code>X-PQ-Session</code></td><td>{{opt.sessionHeader}}</td></tr>
+      <tr><td><code>fields.*</code></td><td><code>fields</code></td><td>—</td><td>{{opt.fields}}</td></tr>
       <tr><td><code>min-level</code></td><td><code>minLevel</code></td><td><code>3</code></td><td>{{opt.minLevel}}</td></tr>
       <tr><td><code>protected-paths</code></td><td><code>protectedPaths</code></td><td>—</td><td>{{opt.protected}}</td></tr>
       <tr><td><code>session-store</code></td><td><code>store</code></td><td><code>memory</code></td><td>{{opt.store}}</td></tr>
@@ -45,9 +49,49 @@
       <tr><td><code>cors.allow-credentials</code></td><td><code>cors.allowCredentials</code></td><td><code>false</code></td><td>{{opt.corsCred}}</td></tr>
       <tr><td><code>redis.key-prefix</code></td><td>—</td><td><code>veilgate:</code></td><td>{{opt.redisPrefix}}</td></tr>
       <tr><td><code>servlet.forward</code></td><td>—</td><td><code>false</code></td><td>{{opt.servletForward}}</td></tr>
+      <tr><td><code>previous-tokens</code></td><td><code>previousTokens</code></td><td>—</td><td>{{opt.previousTokens}}</td></tr>
+      <tr><td><code>handshake-limit.max</code></td><td><code>handshakeLimit.max</code></td><td><code>120</code></td><td>{{opt.handshakeLimit}}</td></tr>
+      <tr><td><code>pad</code></td><td><code>pad</code></td><td><code>256</code></td><td>{{opt.pad}}</td></tr>
+      <tr><td><code>outer-headers</code></td><td><code>outerHeaders</code></td><td><code>Set-Cookie</code></td><td>{{opt.outerHeaders}}</td></tr>
+      <tr><td><code>max-lifetime</code></td><td>—</td><td><code>24h</code></td><td>{{opt.maxLifetime}}</td></tr>
+      <tr><td><code>ws-path</code></td><td><code>wsPath</code></td><td><code>/ws</code></td><td>{{opt.wsPath}}</td></tr>
     </tbody>
   </table>
 </div>
+
+<h2>{{srv.wire.h}}</h2>
+<p>{{srv.wire.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">api.js</button><button role="tab">Node.js</button><button role="tab">Spring</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">new</span> VeilgateTunnel({
+  baseUrl: <span class="s">'/pq'</span>,
+  getToken,
+  openPath: <span class="s">'/x'</span>,
+  callPath: <span class="s">'/y'</span>,
+  sessionHeader: <span class="s">'X-Sess'</span>,
+  fields: { v: <span class="s">'a'</span>, suites: <span class="s">'s'</span>, suite: <span class="s">'c'</span>, pk: <span class="s">'k'</span>, sid: <span class="s">'i'</span>, ct: <span class="s">'t'</span> },
+});</pre>
+<pre>app.use(veilgate({
+  token: process.env.VEILGATE_TOKEN,
+  openPath: <span class="s">'/x'</span>,
+  callPath: <span class="s">'/y'</span>,
+  sessionHeader: <span class="s">'X-Sess'</span>,
+  fields: { v: <span class="s">'a'</span>, suites: <span class="s">'s'</span>, suite: <span class="s">'c'</span>, pk: <span class="s">'k'</span>, sid: <span class="s">'i'</span>, ct: <span class="s">'t'</span> },
+}));</pre>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN}
+  open-path: /x
+  call-path: /y
+  session-header: X-Sess
+  fields:
+    v: a
+    suites: s
+    suite: c
+    pk: k
+    sid: i
+    ct: t</pre>
+</div>
+<p>{{srv.wire.after}}</p>
 
 <h2>{{srv.protect.h}}</h2>
 <p>{{srv.protect.p}}</p>
@@ -87,10 +131,39 @@
       - https://app.example.com</pre>
 </div>
 
+<h2>{{srv.rotate.h}}</h2>
+<p>{{srv.rotate.p}}</p>
+<div class="code">
+  <div class="codehead"><button role="tab">Node.js</button><button role="tab">Spring</button><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre>veilgate({
+  token: process.env.VEILGATE_TOKEN,
+  previousTokens: [process.env.VEILGATE_OLD_TOKEN],
+});</pre>
+<pre>veilgate:
+  token: ${VEILGATE_TOKEN}
+  previous-tokens:
+    - ${VEILGATE_OLD_TOKEN}</pre>
+</div>
+
+<h2>{{srv.ws.h}}</h2>
+<p>{{srv.ws.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">Node.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">import</span> { createServer } <span class="k">from</span> <span class="s">'node:http'</span>;
+<span class="k">import</span> { veilgate, attachWebSocket } <span class="k">from</span> <span class="s">'@veilgate-io/server'</span>;
+
+<span class="k">const</span> tunnel = veilgate({ token: process.env.VEILGATE_TOKEN });
+<span class="k">const</span> server = createServer(app.use(tunnel));
+<span class="k">await</span> attachWebSocket(server, tunnel);
+server.listen(3000);</pre>
+</div>
+<p>{{srv.ws.after}}</p>
+
 <h2>{{srv.limits.h}}</h2>
 <ul>
   <li>{{srv.limits.1}}</li>
   <li>{{srv.limits.2}}</li>
   <li>{{srv.limits.3}}</li>
   <li>{{srv.limits.4}}</li>
+  <li>{{srv.limits.5}}</li>
 </ul>

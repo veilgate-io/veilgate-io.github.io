@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 190" role="img"
+     aria-label="A request leaves the browser as plaintext, crosses the wire as encrypted records, and reaches your handlers as plaintext again.">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .label { font-size: 11px; letter-spacing: .14em; fill: #8b8b93; text-anchor: middle; }
+    .sub   { font-size: 11px; fill: #6f6f77; text-anchor: middle; }
+    .sub.hot { fill: #c5f04a; opacity: .85; }
+    .plain  { font-size: 13px; fill: #e6e6e8; }
+    .cipher { font-size: 13px; fill: #c5f04a; }
+    .flow-plain  { animation: plain 8s linear infinite; }
+    .flow-plain.out { animation-delay: -3s; }
+    .flow-cipher { animation: cipher 12s linear infinite; }
+    .ring { fill: none; stroke: #c5f04a; animation: ring 2.8s ease-out infinite; }
+    .ring.b { animation-delay: 1.4s; }
+    .wire { animation: wire 2.8s ease-in-out infinite; }
+    @keyframes plain  { to { transform: translateX(440px); } }
+    @keyframes cipher { to { transform: translateX(660px); } }
+    @keyframes ring {
+      0%   { stroke-width: 0;  opacity: .55; }
+      70%  { stroke-width: 16; opacity: 0; }
+      100% { stroke-width: 16; opacity: 0; }
+    }
+    @keyframes wire {
+      0%, 100% { stroke-opacity: .28; }
+      50%      { stroke-opacity: .6; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-plain, .flow-cipher, .ring, .wire { animation: none; }
+      .ring { opacity: 0; }
+    }
+  </style>
+  <defs>
+    <clipPath id="zone-in"><rect x="48" y="78" width="180" height="48"/></clipPath>
+    <clipPath id="zone-wire"><rect x="280" y="78" width="280" height="48"/></clipPath>
+    <clipPath id="zone-out"><rect x="620" y="78" width="172" height="48"/></clipPath>
+    <clipPath id="arch"><path d="M14 54V28a18 18 0 0 1 36 0v26z"/></clipPath>
+    <symbol id="gate" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="13" fill="#c5f04a"/>
+      <g clip-path="url(#arch)" fill="#0b0b0c">
+        <rect x="14" y="8" width="16.5" height="46"/>
+        <rect x="33.5" y="15" width="17" height="5"/>
+        <rect x="33.5" y="23.5" width="17" height="5"/>
+        <rect x="33.5" y="32" width="17" height="5"/>
+        <rect x="33.5" y="40.5" width="17" height="5"/>
+        <rect x="33.5" y="49" width="17" height="5"/>
+      </g>
+    </symbol>
+  </defs>
+
+  <rect x=".5" y=".5" width="839" height="189" rx="14" fill="#0b0b0c" stroke="#26262a"/>
+
+  <text class="label" x="134" y="58">BROWSER</text>
+  <text class="label" x="420" y="58">ON THE WIRE</text>
+  <text class="label" x="706" y="58">YOUR HANDLERS</text>
+
+  <!-- lanes -->
+  <rect x="40" y="82" width="210" height="40" rx="8" fill="#141416" stroke="#2a2a2e"/>
+  <rect x="590" y="82" width="210" height="40" rx="8" fill="#141416" stroke="#2a2a2e"/>
+  <rect class="wire" x="250" y="82" width="340" height="40" fill="#c5f04a" fill-opacity=".06"
+        stroke="#c5f04a" stroke-opacity=".28" stroke-dasharray="4 5"/>
+
+  <!-- plaintext in -->
+  <g clip-path="url(#zone-in)">
+    <g class="flow-plain">
+      <text class="plain" x="-392" y="107">POST /api/payments</text>
+      <text class="plain" x="-172" y="107">{"amount":1200}</text>
+      <text class="plain" x="48" y="107">POST /api/payments</text>
+    </g>
+  </g>
+
+  <!-- encrypted records -->
+  <g clip-path="url(#zone-wire)">
+    <g class="flow-cipher">
+      <text class="cipher" x="-380" y="107">a7 3f c2 9e 51 0b</text>
+      <text class="cipher" x="-160" y="107">e4 18 6d b0 f3 2c</text>
+      <text class="cipher" x="60" y="107">07 d9 5a 81 ce 46</text>
+      <text class="cipher" x="280" y="107">a7 3f c2 9e 51 0b</text>
+      <text class="cipher" x="500" y="107">e4 18 6d b0 f3 2c</text>
+    </g>
+  </g>
+
+  <!-- plaintext out -->
+  <g clip-path="url(#zone-out)">
+    <g class="flow-plain out">
+      <text class="plain" x="180" y="107">POST /api/payments</text>
+      <text class="plain" x="400" y="107">{"amount":1200}</text>
+      <text class="plain" x="620" y="107">POST /api/payments</text>
+    </g>
+  </g>
+
+  <!-- gates -->
+  <rect class="ring" x="228" y="80" width="44" height="44" rx="9"/>
+  <rect class="ring b" x="568" y="80" width="44" height="44" rx="9"/>
+  <use href="#gate" x="228" y="80" width="44" height="44"/>
+  <use href="#gate" x="568" y="80" width="44" height="44"/>
+
+  <text class="sub" x="134" y="150">plaintext</text>
+  <text class="sub hot" x="420" y="150">ML-KEM-768 + X25519 · AES-256-GCM</text>
+  <text class="sub" x="706" y="150">plaintext</text>
+</svg>

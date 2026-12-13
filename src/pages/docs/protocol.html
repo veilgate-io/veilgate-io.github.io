@@ -33,7 +33,7 @@ okm  = HKDF(ikm = ss, salt, info, 96 bytes)
 
 c2s  = okm[0..32)    client → server record key
 s2c  = okm[32..64)   server → client record key
-chan = okm[64..96)   reserved for streaming channels</pre>
+chan = okm[64..96)   WebSocket channel keys</pre>
 </div>
 <ul>
   <li>{{proto.keys.1}}</li>
@@ -50,7 +50,7 @@ nonce  = 00 00 00 00 ‖ counter</pre>
 
 <h2>{{proto.hello.h}}</h2>
 <div class="code">
-  <div class="codehead"><span class="label">POST /pq/hello</span></div>
+  <div class="codehead"><span class="label">POST /pq/open</span></div>
 <pre>→ { "v": 1, "suites": ["hybrid-768", "hybrid-1024"], "pk": "&lt;base64&gt;" }
 ← { "v": 1, "suite": "hybrid-768", "sid": "&lt;base64url, 16 B&gt;", "ct": "&lt;base64&gt;" }</pre>
 </div>

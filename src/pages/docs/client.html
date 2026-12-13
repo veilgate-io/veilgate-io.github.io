@@ -21,7 +21,7 @@
 });
 
 <span class="c">// {{client.c.call}}</span>
-<span class="k">const</span> { status, body } = <span class="k">await</span> tunnel.call(<span class="s">'GET'</span>, <span class="s">'/api/orders/7'</span>);</pre>
+<span class="k">const</span> { status, body, headers } = <span class="k">await</span> tunnel.call(<span class="s">'GET'</span>, <span class="s">'/api/orders/7'</span>);</pre>
 </div>
 <p>{{client.calls.p}}</p>
 
@@ -37,6 +37,12 @@
       <tr><td><code>plainBaseUrl</code></td><td><code>''</code></td><td>{{client.o.plainBaseUrl}}</td></tr>
       <tr><td><code>enabled</code></td><td><code>true</code></td><td>{{client.o.enabled}}</td></tr>
       <tr><td><code>transport</code></td><td><code>fetch</code></td><td>{{client.o.transport}}</td></tr>
+      <tr><td><code>openPath</code></td><td><code>/open</code></td><td>{{client.o.openPath}}</td></tr>
+      <tr><td><code>callPath</code></td><td><code>/call</code></td><td>{{client.o.callPath}}</td></tr>
+      <tr><td><code>sessionHeader</code></td><td><code>X-PQ-Session</code></td><td>{{client.o.sessionHeader}}</td></tr>
+      <tr><td><code>fields</code></td><td>—</td><td>{{client.o.fields}}</td></tr>
+      <tr><td><code>pad</code></td><td><code>256</code></td><td>{{client.o.pad}}</td></tr>
+      <tr><td><code>wsPath</code></td><td><code>/ws</code></td><td>{{client.o.wsPath}}</td></tr>
     </tbody>
   </table>
 </div>
@@ -51,9 +57,24 @@
       <tr><td><code>status</code></td><td>{{client.m.status}}</td></tr>
       <tr><td><code>tunnels(path)</code></td><td>{{client.m.tunnels}}</td></tr>
       <tr><td><code>reset()</code></td><td>{{client.m.reset}}</td></tr>
+      <tr><td><code>connect()</code></td><td>{{client.m.connect}}</td></tr>
+      <tr><td><code>webSocket(path, { protocols, headers }?)</code></td><td>{{client.m.webSocket}}</td></tr>
     </tbody>
   </table>
 </div>
+
+<h2>{{client.ws.h}}</h2>
+<p>{{client.ws.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">api.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">const</span> socket = tunnel.webSocket(<span class="s">'/chat?room=1'</span>, {
+  headers: { Authorization: <span class="s">`Bearer ${jwt}`</span> },
+});
+socket.onopen = () =&gt; socket.send(<span class="s">'hello'</span>);
+socket.onmessage = (event) =&gt; console.log(event.data);
+socket.onclose = (event) =&gt; console.log(event.code, event.reason);</pre>
+</div>
+<p>{{client.ws.after}}</p>
 
 <h2>{{client.select.h}}</h2>
 <p>{{client.select.p}}</p>
@@ -85,6 +106,7 @@
     <tbody>
       <tr><td><code>unauthorized</code></td><td>401</td><td>{{client.e.unauthorized}}</td></tr>
       <tr><td><code>locked</code></td><td>429</td><td>{{client.e.locked}}</td></tr>
+      <tr><td><code>rate_limited</code></td><td>429</td><td>{{client.e.rateLimited}}</td></tr>
       <tr><td><code>suite_required</code></td><td>426</td><td>{{client.e.suite}}</td></tr>
       <tr><td><code>decrypt</code></td><td>502</td><td>{{client.e.decrypt}}</td></tr>
       <tr><td><code>http</code></td><td>4xx / 5xx</td><td>{{client.e.http}}</td></tr>
@@ -99,3 +121,6 @@
   <li>{{client.notes.3}}</li>
   <li>{{client.notes.4}}</li>
 </ul>
+
+<h2>{{client.hard.h}}</h2>
+<p>{{client.hard.p}}</p>
