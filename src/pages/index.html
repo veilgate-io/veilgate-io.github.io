@@ -20,8 +20,8 @@
         </div>
 <pre>$ npm install @veilgate-io/server</pre>
 <pre>$ npm install @veilgate-io/nestjs</pre>
-<pre>implementation 'io.github.veilgate-io:veilgate-webflux:0.2.0'</pre>
-<pre>implementation 'io.github.veilgate-io:veilgate-servlet:0.2.0'</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-webflux:0.3.0'</pre>
+<pre>implementation 'io.github.veilgate-io:veilgate-servlet:0.3.0'</pre>
 <pre>$ docker pull ghcr.io/veilgate-io/veilgate-proxy</pre>
       </div>
     </div>
@@ -61,8 +61,8 @@ Authorization: Bearer eyJhbGciOi…
         <div class="code">
           <div class="codehead"><span class="label">{{wire.after.label}}</span></div>
 <pre>POST /pq/call
-X-PQ-Session: frIqZA_2FhVfr37VDKBwPw
 
+7e b2 2a 64 0f f6 16 15 5f af 7e d5 0c a0 70 3f
 00 00 00 00 00 00 00 01 3a 25 6c eb f9 d2 13 0b
 92 a9 f4 9c 56 ef dd 1e 91 40 2a 0f 69 47 b3 a4 …
 
@@ -104,7 +104,7 @@ tunnel.status;
         <div class="code">
           <div class="codehead"><span class="label">HKDF-SHA256</span></div>
 <pre>salt = SHA-256(token)
-info = <span class="s">"veilgate v1 hybrid-768"</span> ‖ SHA-256(pk ‖ ct)
+info = <span class="s">"veilgate v2 hybrid-768"</span> ‖ SHA-256(pk ‖ ct)
 okm  = HKDF(shared_secret, salt, info, 96)
 
 c2s  = okm[ 0..32)   <span class="c">// client → server</span>

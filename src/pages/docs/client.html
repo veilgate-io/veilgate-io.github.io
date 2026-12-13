@@ -39,7 +39,8 @@
       <tr><td><code>transport</code></td><td><code>fetch</code></td><td>{{client.o.transport}}</td></tr>
       <tr><td><code>openPath</code></td><td><code>/open</code></td><td>{{client.o.openPath}}</td></tr>
       <tr><td><code>callPath</code></td><td><code>/call</code></td><td>{{client.o.callPath}}</td></tr>
-      <tr><td><code>sessionHeader</code></td><td><code>X-PQ-Session</code></td><td>{{client.o.sessionHeader}}</td></tr>
+      <tr><td><code>sessionHeader</code></td><td>—</td><td>{{client.o.sessionHeader}}</td></tr>
+      <tr><td><code>credentials</code></td><td>—</td><td>{{client.o.credentials}}</td></tr>
       <tr><td><code>fields</code></td><td>—</td><td>{{client.o.fields}}</td></tr>
       <tr><td><code>pad</code></td><td><code>256</code></td><td>{{client.o.pad}}</td></tr>
       <tr><td><code>wsPath</code></td><td><code>/ws</code></td><td>{{client.o.wsPath}}</td></tr>
@@ -52,6 +53,8 @@
   <table>
     <thead><tr><th>{{ui.member}}</th><th>{{ui.desc}}</th></tr></thead>
     <tbody>
+      <tr><td><code>fetch(input, init?)</code></td><td>{{client.m.fetch}}</td></tr>
+      <tr><td><code>install()</code></td><td>{{client.m.install}}</td></tr>
       <tr><td><code>call(method, path, body?, { headers }?)</code></td><td>{{client.m.call}}</td></tr>
       <tr><td><code>get · del · post · put · patch · json</code></td><td>{{client.m.json}}</td></tr>
       <tr><td><code>status</code></td><td>{{client.m.status}}</td></tr>
@@ -62,6 +65,21 @@
     </tbody>
   </table>
 </div>
+
+<h2>{{client.existing.h}}</h2>
+<p>{{client.existing.p}}</p>
+<div class="code">
+  <div class="codehead"><span class="label">main.js</span><button class="copy" data-done="{{ui.copied}}">{{ui.copy}}</button></div>
+<pre><span class="k">const</span> tunnel = <span class="k">new</span> VeilgateTunnel({ baseUrl: <span class="s">'/pq'</span>, getToken, only: [<span class="s">'/api/**'</span>] });
+tunnel.install();
+
+<span class="c">// {{client.c.unchanged}}</span>
+<span class="k">const</span> users = <span class="k">await</span> fetch(<span class="s">'/api/users'</span>).then((r) =&gt; r.json());
+<span class="k">await</span> axios.post(<span class="s">'/api/upload'</span>, formData, {
+  onUploadProgress: (e) =&gt; (bar.value = e.loaded / e.total),
+});</pre>
+</div>
+<p>{{client.existing.after}}</p>
 
 <h2>{{client.ws.h}}</h2>
 <p>{{client.ws.p}}</p>

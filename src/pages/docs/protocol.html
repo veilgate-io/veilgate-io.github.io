@@ -28,7 +28,7 @@ hybrid-1024   curve = P-384, uncompressed (97 B) label = "MLKEM1024-P384"
 <div class="code">
   <div class="codehead"><span class="label">HKDF-SHA256 (RFC 5869)</span></div>
 <pre>salt = SHA-256(token)
-info = "veilgate v1 " + suite_id ‖ SHA-256(pk ‖ ct)
+info = "veilgate v2 " + suite_id ‖ SHA-256(pk ‖ ct)
 okm  = HKDF(ikm = ss, salt, info, 96 bytes)
 
 c2s  = okm[0..32)    client → server record key
@@ -51,10 +51,16 @@ nonce  = 00 00 00 00 ‖ counter</pre>
 <h2>{{proto.hello.h}}</h2>
 <div class="code">
   <div class="codehead"><span class="label">POST /pq/open</span></div>
-<pre>→ { "v": 1, "suites": ["hybrid-768", "hybrid-1024"], "pk": "&lt;base64&gt;" }
-← { "v": 1, "suite": "hybrid-768", "sid": "&lt;base64url, 16 B&gt;", "ct": "&lt;base64&gt;" }</pre>
+<pre>okm = HKDF(ikm = SHA-256(token), salt = "veilgate v2 open", info = "keys", 64 bytes)
+
+→ nonce (12 B) ‖ AES-256-GCM(okm[0..32), AAD = "open")
+  { "v": 2, "suites": ["hybrid-768", "hybrid-1024"], "pk": "&lt;base64&gt;" }
+
+← nonce (12 B) ‖ AES-256-GCM(okm[32..64), AAD = "opened" ‖ request nonce)
+  { "v": 2, "suite": "hybrid-768", "sid": "&lt;base64url, 16 B&gt;", "ct": "&lt;base64&gt;" }</pre>
 </div>
 <ul>
+  <li>{{proto.hello.0}}</li>
   <li>{{proto.hello.1}}</li>
   <li>{{proto.hello.2}}</li>
   <li>{{proto.hello.3}}</li>
@@ -63,12 +69,14 @@ nonce  = 00 00 00 00 ‖ counter</pre>
 <h2>{{proto.call.h}}</h2>
 <div class="code">
   <div class="codehead"><span class="label">POST /pq/call</span></div>
-<pre>→ X-PQ-Session: &lt;sid&gt;
-  record, AAD = "req"
+<pre>→ sid (16 B) ‖ record, AAD = "req"
   { "m": "GET", "p": "/users/me?x=1", "b": &lt;json&gt;, "h": { "Authorization": "…" } }
 
 ← record, AAD = "res" ‖ request counter (8 B)
-  { "s": 200, "b": &lt;json or text&gt; }</pre>
+  { "s": 200, "h": { "content-type": "…" }, "b": &lt;json or text&gt; }
+
+bytes (a file, a multipart form), in either direction:
+  0x01 ‖ head length (4 B) ‖ body length (4 B) ‖ head JSON ‖ body</pre>
 </div>
 <p>{{proto.call.p}}</p>
 <div class="tablewrap">
@@ -80,7 +88,7 @@ nonce  = 00 00 00 00 ‖ counter</pre>
       <tr><td>401</td><td><code>unauthorized</code></td><td>{{proto.err.unauthorized}}</td></tr>
       <tr><td>426</td><td><code>suite_required</code></td><td>{{proto.err.suite}}</td></tr>
       <tr><td>429</td><td><code>locked</code></td><td>{{proto.err.locked}}</td></tr>
-      <tr><td>403</td><td><code>tunnel_required</code></td><td>{{proto.err.tunnel}}</td></tr>
+      <tr><td>403</td><td>—</td><td>{{proto.err.tunnel}}</td></tr>
     </tbody>
   </table>
 </div>
